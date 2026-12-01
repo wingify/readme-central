@@ -2,7 +2,7 @@
 title: User Feedback Survey Pre-Segmentation
 excerpt: >-
   Target Feature Management rules based on how visitors interacted with a
-  survey  ##
+  survey 
 deprecated: false
 hidden: true
 metadata:
