@@ -29,11 +29,12 @@ Target users on the survey interaction events available in the dashboard (for ex
 
 ## Enable User Feedback Survey pre-segmentation in FM
 
-In the dashboard, open the rule’s targeting and add a **User Feedback Survey** condition.
+1. In the dashboard, open the rule’s targeting and add a **User Feedback Survey** condition.<br />
+   <Image src="https://files.readme.io/5a86d83094fb15e7cb3215c7b35c01af1bafe2a11dc98823f46749b524e18beb-image1.png" width="700px" />
 
-Pick the survey, the question (if the event is question-scoped), and the event shown in the UI.
 
-If the event includes a response (for example Answered / submitted), choose the answer to match, or choose any answer.
+2. Pick the survey, the question (if the event is question-scoped), and the event shown in the UI.
+3. If the event includes a response (for example Answered / submitted), choose the answer to match, or choose any answer.
 
 ## SDK Usage
 
