@@ -4,7 +4,7 @@ excerpt: >-
   Target Feature Management rules based on how visitors interacted with a
   survey  ##
 deprecated: false
-hidden: false
+hidden: true
 metadata:
   robots: index
 ---
