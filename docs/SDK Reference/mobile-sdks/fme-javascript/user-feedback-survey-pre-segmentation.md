@@ -40,7 +40,7 @@ If the event includes a response (for example Answered / submitted), choose the 
 ### Using the cookie as the user ID
 
 ```javascript
-const wingifyClient = await init({
+const vwoClient = await init({
   accountId: '123456',
   sdkKey: '32-alpha-numeric-sdk-key',
   isPulsePreSegmentEnabled: true,
@@ -48,7 +48,7 @@ const wingifyClient = await init({
  
 // No user ID: for features with User Feedback Survey conditions,
 // the SDK uses the _vwo_uuid cookie as the user ID.
-const flag = await wingifyClient.getFlag('feature-key', {});
+const flag = await vwoClient.getFlag('feature-key', {});
  
 if (flag.isEnabled()) {
   // Show the feature.
@@ -60,14 +60,14 @@ if (flag.isEnabled()) {
 You can also pass the cookie value yourself. The result is the same when it matches `_vwo_uuid`:
 
 ```javascript
-const wingifyClient = await init({
+const vwoClient = await init({
   accountId: '123456',
   sdkKey: '32-alpha-numeric-sdk-key',
   isPulsePreSegmentEnabled: true,
 });
  
 const visitorId = /* read _vwo_uuid from document.cookie */;
-const flag = await wingifyClient.getFlag('feature-key', { id: visitorId });
+const flag = await vwoClient.getFlag('feature-key', { id: visitorId });
  
 if (flag.isEnabled()) {
   // Show the feature.
@@ -80,8 +80,8 @@ When `isPulsePreSegmentEnabled` is `true`, `trackEvent` and `setAttribute` can a
 
 ```javascript
 // Cookie present, no id → SDK uses _vwo_uuid
-await wingifyClient.trackEvent('purchase', {}, { value: 10 });
-await wingifyClient.setAttribute({ plan: 'pro' }, {});
+await vwoClient.trackEvent('purchase', {}, { value: 10 });
+await vwoClient.setAttribute({ plan: 'pro' }, {});
 ```
 
 Survey matching itself still happens only during flag evaluation (`getFlag`), not inside `trackEvent` / `setAttribute`.
