@@ -111,7 +111,7 @@ curl --location 'localhost:8000/server-side/setAttribute' \
 
 Note: All three parameters are required. The setAttribute API always returns a 200 status code and an empty response.
 
-<br />
+### Flow Diagram
 
 ```mermaid
 sequenceDiagram
