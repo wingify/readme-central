@@ -117,3 +117,48 @@ flowchart TD
   H -- "No" --> J["Normal traffic-allocation evaluation applies"]
 
 ```
+
+<br />
+
+```mermaid
+sequenceDiagram
+      autonumber
+      participant C as Client
+      participant E as Express app<br/>(index.js)
+      participant R as Route handler<br/>(getFlag / trackEvent / setAttribute)
+      participant ENR as MaxMind + UserAgentParser
+      participant H as SDKHelper (singleton)
+      participant SDK as vwo-fme-node-sdk<br/>(black box)
+
+      C->>E: POST /server-side/{getFlag | trackEvent | setAttribute}<br/>?accountId&sdkKey + JSON body
+      E->>R: express.json() → route to router
+
+      R->>R: Read body fields (id + endpoint-specific)<br/>accountId/sdkKey from query, else env ACCOUNT_ID / SDK_KEY
+
+      opt getFlag only (if ipAddress / userAgent present)
+          R->>ENR: lookUpLocation(ipAddress), parseUserAgent(userAgent)
+          ENR-->>R: location, UA info → context._vwo
+      end
+
+      R->>R: Build context { id, ... }
+
+      R->>H: getOrCreateInstance(accountId, sdkKey)
+      alt instanceMap has "accountId-sdkKey"
+          H-->>R: cached VWO client
+      else first request for this account/key
+          H->>SDK: init({ accountId, sdkKey, logger })
+          SDK-->>H: VWO client
+          H->>H: instanceMap[key] = client
+          H-->>R: VWO client
+      end
+
+      R->>SDK: getFlag(featureKey, ctx) | trackEvent(eventName, ctx, props?) | setAttribute(key, value, ctx)
+      SDK-->>R: result
+
+      alt success
+          R-->>C: 200 · getFlag → { isEnabled, variables }<br/>trackEvent → SDK response · setAttribute → empty body
+      else any exception
+          R->>R: LoggerService.error(ERROR_IN_GATEWAY_ROUTE)
+          R-->>C: 500 HttpResponse.ERROR
+      end
+```
