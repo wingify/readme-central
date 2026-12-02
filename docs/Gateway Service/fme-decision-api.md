@@ -8,8 +8,10 @@ metadata:
 ---
 ### When might this be needed
 
-* When the tech stack is not supported by any of our SDKs, calling an API to get the decision of a flag
-* When an explicit API mechanism is required, like when requiring server side decisioning while being on a third party environment like SFCC, or when calling from a Lambda function with Gateway running on an EC2 instance
+* When the tech stack is not supported by any of our SDKs
+* When an explicit API mechanism is required
+  * server side decisioning is required while being on a third party environment like SFCC
+  * calling from a Lambda function with Gateway service running on an EC2 instance
 
 ### Setup
 
