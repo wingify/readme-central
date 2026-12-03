@@ -21,7 +21,7 @@ Target users on the survey interaction events available in the dashboard (for ex
 ## Prerequisites
 
 * The Wingify SmartCode is installed on the same page as the <Anchor target="_blank" href="https://github.com/wingify/vwo-fme-node-sdk">FM JavaScript SDK</Anchor>.
-* A User Feedback Survey is live on that page.
+* A <Anchor target="_blank" href="https://help.wingify.com/hc/en-us/articles/58792025181721-Introduction-to-Wingify-User-Feedback-Surveys">User Feedback Survey</Anchor> is live on that page.
 * The SmartCode and the SDK run on the same origin.
 * User Feedback Survey pre-segmentation works only in the browser. It cannot run on server-side SDKs.
 
