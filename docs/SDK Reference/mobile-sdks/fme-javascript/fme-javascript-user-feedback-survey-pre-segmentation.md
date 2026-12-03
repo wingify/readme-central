@@ -224,8 +224,14 @@ Use the event options shown in the dashboard for User Feedback Survey (for examp
 * Presence-style events (such as `viewed` or `attempted`) match whether the interaction happened.
 * Answer-style events (such as `answeredsubmitted`) can match a specific response or any response.
 
-## Points to Note
+<br />
 
-* Works only with the JavaScript SDK in the browser.
-* SmartCode and the FM SDK must share the same origin so `_vwo_uuid` , and survey event history in `localStorage` are available.
-* There is no server-side evaluation of User Feedback Survey conditions in the Node SDK.
+<Callout icon="far fa-triangle-exclamation" theme="warn">
+  ## Points to Note
+
+  - Works only with the JavaScript SDK in the browser.
+
+  - SmartCode and the FM SDK must share the same origin so `_vwo_uuid` , and survey event history in `localStorage` are available.
+
+  - There is no server-side evaluation of User Feedback Survey conditions in the Node SDK
+</Callout>
