@@ -16,14 +16,14 @@ The <Anchor target="_blank" href="https://help.wingify.com/hc/en-us/articles/587
 
 ## Key features
 
-Target users on the survey interaction events available in the dashboard (for example question viewed, attempted, or submitted), and match on a specific answer to a question, or on any answer, when the event supports a response.
+Target users on the survey interaction events available in the dashboard (for example, question viewed, attempted, or submitted), and match on a specific answer to a question, or on any answer, when the event supports a response.
 
 ## Prerequisites
 
 * The Wingify SmartCode is installed on the same page as the FM JavaScript SDK.
 * A User Feedback Survey is live on that page.
 * The SmartCode and the SDK run on the same origin.
-* User Feedback Survey pre-segmentation works only in the browser. It cannot run on a server side SDKs.
+* User Feedback Survey pre-segmentation works only in the browser. It cannot run on server-side SDKs.
 
 ## Enable User Feedback Survey pre-segmentation in FM
 
@@ -33,7 +33,7 @@ Target users on the survey interaction events available in the dashboard (for ex
 
 2. Pick the survey, the question (if the event is question-scoped), and the event shown in the UI.
 
-3. If the event includes a response (for example Answered / submitted), choose the answer to match, or choose any answer.
+3. If the event includes a response (for example, Answered/submitted), choose the answer to match, or choose any answer.
 
 ## SDK Usage
 
@@ -74,7 +74,7 @@ if (flag.isEnabled()) {
 }
 ```
 
-### trackEvent and setAttribute
+### trackEvent and setAttribute APIs
 
 When `isPulsePreSegmentEnabled` is `true`, `trackEvent` and `setAttribute` can also adopt `_vwo_uuid` as `context.id` if you omit `id`. Unlike `getFlag`, this does not require the call to be tied to a feature with User Feedback Survey conditions—only the init flag.
 
@@ -88,11 +88,83 @@ Survey matching itself still happens only during flag evaluation (`getFlag`), no
 
 ## Options and fields
 
-| Option / field                                    | Type    | Required                                              | Description                                                                                                                                              |
-| ------------------------------------------------- | ------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **isPulsePreSegmentEnabled**                      | Boolean | Yes, to use User Feedback Survey targeting            | Pass `true` in `init`. Default is `false`.                                                                                                               |
-| **context.id** (on `getFlag`)                     | String  | No, for features with User Feedback Survey conditions | Leave empty to use the `_vwo_uuid` cookie, or pass the `_vwo_uuid` value. Any other value makes User Feedback Survey conditions evaluate as not matched. |
-| **context.id** (on `trackEvent` / `setAttribute`) | String  | No, when `isPulsePreSegmentEnabled` is `true`         | Leave empty to use `_vwo_uuid` if the cookie is present. If the flag is off, `id` is still required.                                                     |
+<Table>
+  <thead>
+    <tr>
+      <th style={{ width: "32.4%" }}>
+        Option/field
+      </th>
+
+      <th style={{ width: "13.5%" }}>
+        Type
+      </th>
+
+      <th style={{ width: "33.5%" }}>
+        Required
+      </th>
+
+      <th style={{ width: "20.5%" }}>
+        Description
+      </th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td>
+        **isPulsePreSegmentEnabled**
+      </td>
+
+      <td>
+        Boolean
+      </td>
+
+      <td>
+        Yes, to use User Feedback Survey targeting
+      </td>
+
+      <td>
+        Pass `true` in `init`. Default is `false`.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        **context.id** (on `getFlag`)
+      </td>
+
+      <td>
+        String
+      </td>
+
+      <td>
+        No, for features with User Feedback Survey conditions
+      </td>
+
+      <td>
+        Leave empty to use the `_vwo_uuid` cookie, or pass the `_vwo_uuid` value. Any other value makes User Feedback Survey conditions evaluate as not matched.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        **context.id** (on `trackEvent` / `setAttribute`)
+      </td>
+
+      <td>
+        String
+      </td>
+
+      <td>
+        No, when `isPulsePreSegmentEnabled` is `true`
+      </td>
+
+      <td>
+        Leave empty to use `_vwo_uuid` if the cookie is present. If the flag is off, `id` is still required.
+      </td>
+    </tr>
+  </tbody>
+</Table>
 
 ## Flow
 
@@ -147,13 +219,13 @@ When `isPulsePreSegmentEnabled` is `false` or omitted, `context.id` remains requ
 
 ## Events you can target
 
-Use the event options shown in the dashboard for User Feedback Survey (for example viewed, attempted, answered/submitted).
+Use the event options shown in the dashboard for User Feedback Survey (for example, viewed, attempted, answered/submitted).
 
 * Presence-style events (such as viewed or attempted) match whether the interaction happened.
-* Answer-style events (such as answered / submitted) can match a specific response or any response.
+* Answer-style events (such as answered/submitted) can match a specific response or any response.
 
 ## Points to Note
 
 * Works only with the JavaScript SDK in the browser.
-* SmartCode and the FM SDK must share the same origin so `_vwo_uuid` and survey event history in `localStorage` are available.
+* SmartCode and the FM SDK must share the same origin so `_vwo_uuid` , and survey event history in `localStorage` are available.
 * There is no server-side evaluation of User Feedback Survey conditions in the Node SDK.
