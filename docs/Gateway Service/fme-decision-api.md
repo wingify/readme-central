@@ -155,3 +155,42 @@ sequenceDiagram
           R-->>C: 500 HttpResponse.ERROR
       end
 ```
+
+<br />
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant App as Customer Application
+    participant Gateway as Gateway Service
+    participant Route as GetFlag API
+    participant Helper as SDK Helper (singleton)
+    participant SDK as Wingify FME SDK <br>(black-box)
+
+    App->>Gateway: POST /server-side/getFlag
+    Gateway->>Route: Process request
+
+    Route->>Route: Validate request parameters
+    Route->>Route: Extract accountId, sdkKey,<br/>featureKey and userId
+
+    opt IP address / User Agent available
+        Route->>Route: Enrich user context
+    end
+
+    Route->>Helper: Get SDK instance
+
+    alt SDK instance exists
+        Helper-->>Route: Return existing instance
+    else SDK instance does not exist
+        Helper->>SDK: Initialize SDK
+        SDK-->>Helper: Initialized client
+        Helper-->>Route: Return client
+    end
+
+    Route->>SDK: getFlag(featureKey, context)
+    SDK->>SDK: Evaluate feature flag
+    SDK-->>Route: Return flag decision and variables
+
+    Route-->>Gateway: Decision result
+    Gateway-->>App: HTTP 200 + JSON response
+```
