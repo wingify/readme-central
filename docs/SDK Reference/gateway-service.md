@@ -215,7 +215,7 @@ These configuration options allow you to customize the Gateway Service to fit yo
 
 ### Getting a Flag Decision from Gateway Service
 
-The Gateway Service can also be used to as a substitute of the FM SDKs. There is support for API endpoints that can provide flag decision, track events, set attribute. More details [here](https://developers.wingify.com/v3/docs/fme-decision-api).
+The Gateway Service can also be used to as a substitute of the FM SDKs. There is support for API endpoints that can provide flag decision, track events, set attribute. More details [here](https://developers.wingify.com/v3/update/docs/fme-gateway-service-remote-decision).
 
 ### Conclusion
 
