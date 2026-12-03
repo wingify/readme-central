@@ -12,7 +12,7 @@ User Feedback Survey pre-segmentation lets you target Feature Management (FM) ru
 
 In the dashboard, this condition type is labeled **User Feedback Survey**.
 
-The \[Wingify SmartCode]\([https://help.wingify.com/hc/en-us/articles/58793845079833-About-Wingify-SmartCode)](https://help.wingify.com/hc/en-us/articles/58793845079833-About-Wingify-SmartCode "https://help.wingify.com/hc/en-us/articles/58793845079833-About-Wingify-SmartCode") records survey activity in the browser.
+The <Anchor target="_blank" href="https://help.wingify.com/hc/en-us/articles/58793845079833-About-Wingify-SmartCode">Wingify SmartCode</Anchor> records survey activity in the browser.
 
 ## Key features
 
