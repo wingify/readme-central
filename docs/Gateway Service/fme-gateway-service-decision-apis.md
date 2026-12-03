@@ -1,6 +1,6 @@
 ---
-title: Decision API
-excerpt: Using the Gateway Service as a Decision API
+title: Remote Decisioning via API
+excerpt: Using the Gateway Service as a a remote decisioning mechanism
 deprecated: false
 hidden: true
 metadata:
@@ -9,7 +9,7 @@ metadata:
 ### When might this be needed
 
 * When the tech stack is not supported by any of our SDKs
-* When an explicit API mechanism is required
+* When an explicit API mechanism is required. For example, when
   * server side decisioning is required while being on a third party environment like SFCC
   * calling from a Lambda function with Gateway service running on an EC2 instance
 
