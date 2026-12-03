@@ -213,6 +213,10 @@ Additional environment variables can be set for fine-tuning the Gateway Service:
 
 These configuration options allow you to customize the Gateway Service to fit your specific needs, from basic setup to advanced configurations involving security, caching, and performance optimization.
 
+### Getting a Flag Decision from Gateway Service
+
+The Gateway Service can also be used to as a substitute of the FM SDKs. There is support for API endpoints that can provide flag decision, track events, set attribute. More details [here](https://developers.wingify.com/v3/docs/fme-decision-api).
+
 ### Conclusion
 
 The Wingify FM Gateway Service enhances Wingify SDK capabilities by providing advanced pre-segmentation, consistent cross-platform behaviour, and improved performance within your infrastructure. It ensures fast, efficient, and secure Feature Management processes, making it an essential component for applications leveraging's FM capabilities, especially for thin clients and scenarios requiring advanced targeting or segmentation.
