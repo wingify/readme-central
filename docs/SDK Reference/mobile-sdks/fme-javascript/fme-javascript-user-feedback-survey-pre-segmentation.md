@@ -16,7 +16,7 @@ The <Anchor target="_blank" href="https://help.wingify.com/hc/en-us/articles/587
 
 ## Key features
 
-Target users on the survey interaction events available in the dashboard (for example, question viewed, attempted, or submitted), and match on a specific answer to a question, or on any answer, when the event supports a response.
+Target users on the survey interaction events available in the dashboard (for example, `question viewed`, `attempted`, or `submitted`), and match on a specific answer to a question, or on any answer, when the event supports a response.
 
 ## Prerequisites
 
@@ -219,10 +219,10 @@ When `isPulsePreSegmentEnabled` is `false` or omitted, `context.id` remains requ
 
 ## Events you can target
 
-Use the event options shown in the dashboard for User Feedback Survey (for example, viewed, attempted, answered/submitted).
+Use the event options shown in the dashboard for User Feedback Survey (for example, `viewed`, `attempted`, `answered/submitted`).
 
-* Presence-style events (such as viewed or attempted) match whether the interaction happened.
-* Answer-style events (such as answered/submitted) can match a specific response or any response.
+* Presence-style events (such as `viewed` or `attempted`) match whether the interaction happened.
+* Answer-style events (such as `answeredsubmitted`) can match a specific response or any response.
 
 ## Points to Note
 
