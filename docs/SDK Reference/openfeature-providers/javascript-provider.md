@@ -11,11 +11,15 @@ OpenFeature is a common way to read feature flags in your app. A **provider** co
 
 This Wingify OpenFeature Provider for JavaScript lets browser apps use Wingify Feature Management through the OpenFeature Web SDK.
 
-You write OpenFeature code once. Wingify does the flag work behind the scenes.
+You write OpenFeature code once. Wingify does the flag work behind the scenes.<br /><br />
 
 <Cards columns="4">
   <Card title="GitHub Repo" icon="fa-code-commit">
     Check <a href="https://github.com/wingify/wingify-openfeature-provider-js" target="_blank">this</a> out
+  </Card>
+
+  <Card title="Published on NPM" icon="fa-download">
+    Check <a href="https://www.npmjs.com/package/wingify-openfeature-provider-js" target="_blank">this</a> out
   </Card>
 
   <Card title="OpenFeature Ecosystem" icon="fa-globe-pointer">
@@ -23,7 +27,7 @@ You write OpenFeature code once. Wingify does the flag work behind the scenes.
   </Card>
 
   <Card title="OpenFeature Docs" icon="fa-book-open">
-    Check <a href="https://openfeature.dev/docs/reference/technologies/server/go/" target="_blank">this</a> out
+    Check <a href="https://openfeature.dev/docs/reference/sdks/client/web/" target="_blank">this</a> out
   </Card>
 </Cards>
 
