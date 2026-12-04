@@ -23,7 +23,7 @@ You write OpenFeature code once. Wingify does the flag work behind the scenes.<b
   </Card>
 
   <Card title="OpenFeature Ecosystem" icon="fa-globe-pointer">
-    Check <a href="https://openfeature.dev/ecosystem?instant_search%5Bquery%5D=vwo%20js" target="_blank">this</a> out
+    Check <a href="https://openfeature.dev/ecosystem?instant_search%5Bquery%5D=wingify%20js" target="_blank">this</a> out
   </Card>
 
   <Card title="OpenFeature Docs" icon="fa-book-open">
@@ -31,21 +31,7 @@ You write OpenFeature code once. Wingify does the flag work behind the scenes.<b
   </Card>
 </Cards>
 
-## GitHub Repo
-
-[wingify/vwo-openfeature-provider-js](https://github.com/wingify/vwo-openfeature-provider-js)
-
-## Published on NPM
-
-[vwo-openfeature-provider-js](https://www.npmjs.com/package/vwo-openfeature-provider-js)
-
-## OpenFeature Ecosystem
-
-[OpenFeature providers](https://openfeature.dev/ecosystem)
-
-## OpenFeature Docs
-
-[OpenFeature Web SDK](https://openfeature.dev/docs/reference/sdks/client/web/)
+<br />
 
 <Callout icon="🚧" theme="warn">
   ### Note
@@ -63,10 +49,10 @@ You write OpenFeature code once. Wingify does the flag work behind the scenes.<b
 
 ```sh
 # via npm
-npm install vwo-openfeature-provider-js @openfeature/web-sdk wingify-fme-node-sdk --save
+npm install wingify-openfeature-provider-js @openfeature/web-sdk wingify-fme-node-sdk --save
 
 # via yarn
-yarn add vwo-openfeature-provider-js @openfeature/web-sdk wingify-fme-node-sdk
+yarn add wingify-openfeature-provider-js @openfeature/web-sdk wingify-fme-node-sdk
 ```
 
 ## Import
@@ -75,10 +61,10 @@ You can import the provider in two ways:
 
 ```js
 // 1. CommonJS
-const { WingifyProvider } = require('vwo-openfeature-provider-js');
+const { WingifyProvider } = require('wingify-openfeature-provider-js');
 
 // 2. ESM / TypeScript
-import { WingifyProvider, type WingifyProviderOptions } from 'vwo-openfeature-provider-js';
+import { WingifyProvider, type WingifyProviderOptions } from 'wingify-openfeature-provider-js';
 ```
 
 ## Usage
@@ -86,7 +72,7 @@ import { WingifyProvider, type WingifyProviderOptions } from 'vwo-openfeature-pr
 ```js
 import { OpenFeature } from '@openfeature/web-sdk';
 import { init } from 'wingify-fme-node-sdk';
-import { WingifyProvider } from 'vwo-openfeature-provider-js';
+import { WingifyProvider } from 'wingify-openfeature-provider-js';
 
 async function start() {
   const wingifyClient = await init({
@@ -210,7 +196,7 @@ OpenFeature has no `setAttribute` API. Put targeting attrs in `customVariables` 
 ## Limit which features load
 
 ```js
-import { WingifyProvider } from 'vwo-openfeature-provider-js';
+import { WingifyProvider } from 'wingify-openfeature-provider-js';
 
 new WingifyProvider(wingifyClient, {
   featureKeys: ['unique-feature-key'],
