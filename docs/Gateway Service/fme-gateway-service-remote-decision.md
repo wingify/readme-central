@@ -2,7 +2,7 @@
 title: Remote Decisioning via API
 excerpt: Using the Gateway Service as a a remote decisioning mechanism
 deprecated: false
-hidden: true
+hidden: false
 metadata:
   robots: index
 ---
