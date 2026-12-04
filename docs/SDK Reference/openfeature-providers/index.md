@@ -48,6 +48,12 @@ Click on the cards below to view the OpenFeature provider documentation for your
   </Card>
 </Cards>
 
+<Cards columns="4">
+  <Card href="https://developers.vwo.com/v2/docs/go-openfeature-provider">
+    <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/javascript/javascript-original.svg" width="24" alt="JS logo" /> JS
+  </Card>
+</Cards>
+
 ***
 
 You can also explore our OpenFeature-compliant providers, officially listed in the [OpenFeature Ecosystem](https://openfeature.dev/ecosystem?instant_search%5Bquery%5D=vwo). These providers enable seamless integration with the Wingify Feature Management (FM) product and are designed to support a variety of platforms and deployment needs.
