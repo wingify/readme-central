@@ -75,40 +75,45 @@ import { init } from 'wingify-fme-node-sdk';
 import { WingifyProvider } from 'wingify-openfeature-provider-js';
 
 async function start() {
-  const wingifyClient = await init({
-    sdkKey: '<enter-sdk-key-here>',
-    accountId: '<account-id>',
-  });
+  try {
+    const wingifyClient = await init({
+      sdkKey: '<enter-sdk-key-here>',
+      accountId: '<account-id>',
+    });
 
-  const provider = new WingifyProvider(wingifyClient);
-  await OpenFeature.setProviderAndWait(provider);
+    const provider = new WingifyProvider(wingifyClient);
+    await OpenFeature.setProviderAndWait(provider);
 
-  // User id is required. Without it, flags are not loaded and you get defaults.
-  await OpenFeature.setContext({
-    targetingKey: 'unique-user-id',
-  });
+    // User id is required. Without it, flags are not loaded and you get defaults.
+    await OpenFeature.setContext({
+      targetingKey: 'unique-user-id',
+    });
 
-  const client = OpenFeature.getClient();
+    const client = OpenFeature.getClient();
 
-  // Feature on/off — flag key is the feature key only
-  console.log('BOOLEAN', client.getBooleanValue('unique-feature-key', false));
+    // Feature on/off
+    console.log('BOOLEAN', client.getBooleanValue('unique-feature-key', false));
 
-  // Details include reason + flagMetadata (sessionId, uuid)
-  const details = client.getBooleanDetails('unique-feature-key', false);
-  console.log('DETAILS', details.reason, details.flagMetadata);
+    // Details include reason + flagMetadata (sessionId, uuid)
+    const details = client.getBooleanDetails('unique-feature-key', false);
+    console.log('DETAILS', details.reason, details.flagMetadata);
 
-  // Named variables — encode as feature.variable on the flag key (per-read; does not leak)
-  console.log('BOOLEAN VARIABLE', client.getBooleanValue('unique-feature-key.boolean_variable', false));
-  console.log('STRING', client.getStringValue('unique-feature-key.string-variable', ''));
-  console.log('NUMERIC', client.getNumberValue('unique-feature-key.number-variable', 10));
-  console.log('FLOAT', client.getNumberValue('unique-feature-key.float-variable', 10.0));
-  console.log('JSON', client.getObjectValue('unique-feature-key.json-variable', {}));
+    // Named variables
+    console.log('BOOLEAN VARIABLE', client.getBooleanValue('unique-feature-key.boolean_variable', false));
+    console.log('STRING', client.getStringValue('unique-feature-key.string-variable', ''));
+    console.log('NUMERIC', client.getNumberValue('unique-feature-key.number-variable', 10));
+    console.log('FLOAT', client.getNumberValue('unique-feature-key.float-variable', 10.0));
+    console.log('JSON', client.getObjectValue('unique-feature-key.json-variable', {}));
 
-  // All variables on the feature (no `.variable` part)
-  console.log('ALL VARIABLES', client.getObjectValue('unique-feature-key', []));
+    // All variables on the feature
+    console.log('ALL VARIABLES', client.getObjectValue('unique-feature-key', []));
 
-  // Track an event (create this event first in Wingify Data Platform → Events)
-  client.track('event-name', { value: 1, currency: 'USD' });
+    // Track an event
+    client.track('event-name', { value: 1, currency: 'USD' });
+
+  } catch (error) {
+    console.error('Error initializing OpenFeature with Wingify:', error);
+  }
 }
 
 start();
