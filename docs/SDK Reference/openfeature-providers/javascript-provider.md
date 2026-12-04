@@ -19,7 +19,7 @@ You write OpenFeature code once. Wingify does the flag work behind the scenes.
   </Card>
 
   <Card title="OpenFeature Ecosystem" icon="fa-globe-pointer">
-    Check <a href="https://openfeature.dev/ecosystem?instant_search%5Bquery%5D=vwo%20go" target="_blank">this</a> out
+    Check <a href="https://openfeature.dev/ecosystem?instant_search%5Bquery%5D=vwo%20js" target="_blank">this</a> out
   </Card>
 
   <Card title="OpenFeature Docs" icon="fa-book-open">
