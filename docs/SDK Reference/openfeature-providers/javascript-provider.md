@@ -1,5 +1,5 @@
 ---
-title: JavaScript Provider
+title: Javascript Provider
 deprecated: false
 hidden: true
 metadata:
