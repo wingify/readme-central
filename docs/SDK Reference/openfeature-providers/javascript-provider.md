@@ -13,6 +13,20 @@ This Wingify OpenFeature Provider for JavaScript lets browser apps use Wingify F
 
 You write OpenFeature code once. Wingify does the flag work behind the scenes.
 
+<Cards columns="4">
+  <Card title="GitHub Repo" icon="fa-code-commit">
+    Check <a href="https://github.com/wingify/vwo-openfeature-provider-js" target="_blank">this</a> out
+  </Card>
+
+  <Card title="OpenFeature Ecosystem" icon="fa-globe-pointer">
+    Check <a href="https://openfeature.dev/ecosystem?instant_search%5Bquery%5D=vwo%20go" target="_blank">this</a> out
+  </Card>
+
+  <Card title="OpenFeature Docs" icon="fa-book-open">
+    Check <a href="https://openfeature.dev/docs/reference/technologies/server/go/" target="_blank">this</a> out
+  </Card>
+</Cards>
+
 ## GitHub Repo
 
 [wingify/vwo-openfeature-provider-js](https://github.com/wingify/vwo-openfeature-provider-js)
