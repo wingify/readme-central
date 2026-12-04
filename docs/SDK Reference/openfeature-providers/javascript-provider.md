@@ -1,5 +1,5 @@
 ---
-title: '# JavaScript Provider'
+title: JavaScript Provider
 deprecated: false
 hidden: true
 metadata:
