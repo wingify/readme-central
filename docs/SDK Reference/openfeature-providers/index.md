@@ -50,7 +50,7 @@ Click on the cards below to view the OpenFeature provider documentation for your
 
 <Cards columns="4">
   <Card href="https://developers.vwo.com/v2/docs/go-openfeature-provider">
-    <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/javascript/javascript-original.svg" width="24" alt="JS logo" /> JS
+    <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/javascript/javascript-original.svg" width="24" alt="JS logo" />  JS
   </Card>
 </Cards>
 
