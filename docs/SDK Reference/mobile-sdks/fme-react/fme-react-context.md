@@ -49,6 +49,7 @@ const userContext: IWingifyContextModel = {
   userAgent:
     'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36', // Optional
   ipAddress: '1.1.1.1', // Optional
+  hasConsented: true, // Optional
 };
 
 // Optional: Provide a fallback UI component that will be displayed while WingifyProvider initializes.
@@ -66,85 +67,13 @@ export default App;
 
 ## User Context keys
 
-<Table align={["left","left","left"]}>
-  <thead>
-    <tr>
-      <th>
-        Parameter
-      </th>
-
-      <th>
-        Type
-      </th>
-
-      <th>
-        Description
-      </th>
-    </tr>
-  </thead>
-
-  <tbody>
-    <tr>
-      <td>
-        **id**
-        _Required_
-      </td>
-
-      <td>
-        string
-      </td>
-
-      <td>
-        Unique user ID for the current user. 'id' is the only required property in userContext. This ID should be a unique identifier for the current user which you need to pass to Wingify. [Read more here](https://developers.wingify.com/v3/docs/user-id-management).
-      </td>
-    </tr>
-
-    <tr>
-      <td>
-        **userAgent**
-        _Optional_
-      </td>
-
-      <td>
-        string
-      </td>
-
-      <td>
-        The userAgent object for the current user can be used for targeting & segmentation.
-      </td>
-    </tr>
-
-    <tr>
-      <td>
-        **ipAddress**
-        _Optional_
-      </td>
-
-      <td>
-        string
-      </td>
-
-      <td>
-        IP Address of the current user can be used for targeting & segmentation.
-      </td>
-    </tr>
-
-    <tr>
-      <td>
-        **customVariables**
-        _Optional_
-      </td>
-
-      <td>
-        object
-      </td>
-
-      <td>
-        Any additional details of the current user that you want to push to Wingify can be added here as key-value pairs and can be used for targeting & pre-segmentation.
-      </td>
-    </tr>
-  </tbody>
-</Table>
+| Parameter                           | Type    | Description                                                                                                                                                                                                                                                        |
+| :---------------------------------- | :------ | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **id**<br />_Required_              | string  | Unique user ID for the current user. 'id' is the only required property in userContext. This ID should be a unique identifier for the current user which you need to pass to Wingify. [Read more here](https://developers.wingify.com/v3/docs/user-id-management). |
+| **userAgent**<br />_Optional_       | string  | The userAgent object for the current user can be used for targeting & segmentation.                                                                                                                                                                                |
+| **ipAddress**<br />_Optional_       | string  | IP Address of the current user can be used for targeting & segmentation.                                                                                                                                                                                           |
+| **customVariables**<br />_Optional_ | object  | Any additional details of the current user that you want to push to Wingify can be added here as key-value pairs and can be used for targeting & pre-segmentation.                                                                                                 |
+| **hasConsented**<br />_Optional_    | boolean | Whether this user has agreed to send data to Wingify. Pass false to skip flag decisions and user events for this user. Defaults to true.                                                                                                                           |
 
 ## Usage with `useGetFlag` Hook
 
