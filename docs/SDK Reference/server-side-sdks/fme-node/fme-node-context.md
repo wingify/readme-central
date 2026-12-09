@@ -62,99 +62,15 @@ vwoClient.setAttribute('attribute-name', 'attribute-value', userContext);
 
 ## User Context keys
 
-<Table align={["left","left","left"]}>
-  <thead>
-    <tr>
-      <th>
-        Paramter
-      </th>
-
-      <th>
-        Type
-      </th>
-
-      <th>
-        Description
-      </th>
-    </tr>
-  </thead>
-
-  <tbody>
-    <tr>
-      <td>
-        **id**
-        _Required_
-      </td>
-
-      <td>
-        String
-      </td>
-
-      <td>
-        Unique user ID for the current user. 'id' is the only required property in userContext. This ID should be a unique identifier for the current user which you need to pass to Wingify. [Read more here](https://developers.wingify.com/v2/docs/user-id-management)  .
-      </td>
-    </tr>
-
-    <tr>
-      <td>
-        **userAgent**<br />_Optional_
-      </td>
-
-      <td>
-        String
-      </td>
-
-      <td>
-        The userAgent object for the current user, can be used for targeting & segmentation.
-      </td>
-    </tr>
-
-    <tr>
-      <td>
-        **ipAddress**<br />_Optional_
-      </td>
-
-      <td>
-        String
-      </td>
-
-      <td>
-        IP Address of the current user, can be used for targeting & segmentation.
-      </td>
-    </tr>
-
-    <tr>
-      <td>
-        **customVariables**<br />_Optional_
-      </td>
-
-      <td>
-        Object
-      </td>
-
-      <td>
-        Any additional details of the current user that you want to push to Wingify can be added here as key-value pairs, can be used for targeting & pre-segmentation.
-      </td>
-    </tr>
-
-    <tr>
-      <td>
-        **bucketingSeed**<br />_Optional_
-      </td>
-
-      <td>
-        String
-      </td>
-
-      <td>
-        A custom seed value to be used for bucketing the user. If provided, this value will be used as the bucketing ID instead of the user ID.
-      </td>
-    </tr>
-  </tbody>
-</Table>
+| Paramter                            | Type    | Description                                                                                                                                                                                                                                                          |
+| :---------------------------------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **id**<br />_Required_              | String  | Unique user ID for the current user. 'id' is the only required property in userContext. This ID should be a unique identifier for the current user which you need to pass to Wingify. [Read more here](https://developers.wingify.com/v2/docs/user-id-management)  . |
+| **userAgent**<br />_Optional_       | String  | The userAgent object for the current user, can be used for targeting & segmentation.                                                                                                                                                                                 |
+| **ipAddress**<br />_Optional_       | String  | IP Address of the current user, can be used for targeting & segmentation.                                                                                                                                                                                            |
+| **customVariables**<br />_Optional_ | Object  | Any additional details of the current user that you want to push to Wingify can be added here as key-value pairs, can be used for targeting & pre-segmentation.                                                                                                      |
+| **bucketingSeed**<br />_Optional_   | String  | A custom seed value to be used for bucketing the user. If provided, this value will be used as the bucketing ID instead of the user ID.                                                                                                                              |
+| **hasConsented**<br />_Optional_    | Boolean | Whether this user has agreed to send data to Wingify. Pass `false` to skip flag decisions and user events for this user. Defaults to `true`.                                                                                                                         |
 
 > 📘 Note
 >
 > You need to pass [Gateway Service]() configuration while initializing the SDK for targeting (pre-segmentation using user-agent or IP-address-related segments).
-
-<br />
