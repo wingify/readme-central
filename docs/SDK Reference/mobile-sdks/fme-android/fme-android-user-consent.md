@@ -5,11 +5,11 @@ hidden: true
 metadata:
   robots: index
 ---
-Use `hasConsented` on the user context when a user has not agreed to share data with VWO. For that user, the VWO FE Android SDK skips feature-flag decisions and does not send user events.
+Use `hasConsented` on the user context when a user has not agreed to share data with Wingify. For that user, the Wingify FM Android SDK skips feature-flag decisions and does not send user events.
 
 The value defaults to `true`, so existing integrations behave as they do today. Your app owns the consent choice (usually from your CMP) and sets it every time it builds a user context. The SDK does not store the choice.
 
-Available in VWO FE Android SDK **1.95.0** and later.
+Available in Wingify FM Android SDK **1.95.0** and later.
 
 ## Usage
 
@@ -119,8 +119,8 @@ When `hasConsented` is `true`, these APIs behave as usual.
 
 ## User context key
 
-| Parameter             | Type    | Description                                                                                                                                                                                                                                                                    |
-| --------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| hasConsented Optional | Boolean | Whether this user has agreed to send data to VWO. Pass `false` to skip flag decisions and user events for this user. Defaults to `true`. Assigning this field only updates the flag. Call `vwoClient.setHasConsented(context, false)` to withdraw and delete stored decisions. |
+| Parameter             | Type    | Description                                                                                                                                                                                                                                                                        |
+| --------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| hasConsented Optional | Boolean | Whether this user has agreed to send data to Wingify. Pass `false` to skip flag decisions and user events for this user. Defaults to `true`. Assigning this field only updates the flag. Call `vwoClient.setHasConsented(context, false)` to withdraw and delete stored decisions. |
 
-`id`, `customVariables`, `bucketingSeed`, and `shouldUseDeviceIdAsUserId` are unchanged. [See User Context.](https://developers.wingify.com/v2/docs/fme-android-context)
+`id`, `customVariables`, `bucketingSeed`, and `shouldUseDeviceIdAsUserId` are unchanged. [See User Context.](https://developers.wingify.com/v2/docs/fme-android-user-context)
