@@ -2,7 +2,7 @@
 title: Node Provider
 excerpt: ''
 deprecated: false
-hidden: false
+hidden: true
 metadata:
   title: ''
   description: ''
@@ -12,258 +12,276 @@ next:
 ---
 ## Get Started
 
-An **OpenFeature Provider** is a **pluggable integration layer** that connects the **OpenFeature SDK** to a specific **feature flag management system** (e.g., Wingify or custom in-house solutions). OpenFeature is an open-source standard for feature flagging, designed to provide a **vendor-agnostic** approach, enabling organizations to switch between feature flagging tools without rewriting application code.
+OpenFeature is a common way to read feature flags in your app. A provider connects OpenFeature to your flag tool.
 
-This Wingify OpenFeature Provider for Node helps you integrate Feature Management systems into your Node.js-based server applications.
+This Wingify OpenFeature Provider for Node lets server apps use Wingify Feature Management through the OpenFeature Server SDK.
 
-<Cards columns="4">
-  <Card title="GitHub Repo" icon="fa-code-commit">
-    Check <a href="https://github.com/wingify/vwo-openfeature-provider-node" target="_blank">this</a> out
-  </Card>
+You write OpenFeature code once. Wingify does the flag work behind the scenes.
 
-  <Card title="Published on NPM" icon="fa-download">
-    Check <a href="https://www.npmjs.com/package/vwo-openfeature-provider-node" target="_blank">this</a> out
-  </Card>
-
-  <Card title="OpenFeature Ecosystem" icon="fa-globe-pointer">
-    Check <a href="https://openfeature.dev/ecosystem?instant_search%5Bquery%5D=vwo%20node" target="_blank">this</a> out
-  </Card>
-
-  <Card title="OpenFeature Docs" icon="fa-book-open">
-    Check <a href="https://openfeature.dev/docs/reference/technologies/server/javascript/" target="_blank">this</a> out
-  </Card>
-</Cards>
+| Resource              | Link                                                                                              |
+| --------------------- | ------------------------------------------------------------------------------------------------- |
+| GitHub Repo           | [wingify/vwo-openfeature-provider-node](https://github.com/wingify/vwo-openfeature-provider-node) |
+| Published on NPM      | [vwo-openfeature-provider-node](https://www.npmjs.com/package/vwo-openfeature-provider-node)      |
+| OpenFeature Ecosystem | [OpenFeature providers](https://openfeature.dev/ecosystem)                                        |
+| OpenFeature Docs      | [OpenFeature Server SDK](https://openfeature.dev/docs/reference/sdks/server/javascript/)          |
 
 <Callout icon="🚧" theme="warn">
-  ### **Note**
+  ### Note
 
-  This library is intended to be used in server-side contexts and has not been evaluated for use on mobile devices.
+  Use this package on Node.js servers with @openfeature/server-sdk. Flag reads are async (await). For browsers, use the [JavaScript OpenFeature provider](https://developers.wingify.com/v3/docs/javascript-openfeature-provider) with @openfeature/web-sdk.
 </Callout>
 
 ## Requirements
 
-Node.js 12+
+- Node 14+
+- @openfeature/server-sdk 1.13.5+
+- wingify-fme-node-sdk (Wingify client from init())
 
 ## SDK Installation
 
-```shell
+```bash
 # via npm
-
-npm install vwo-openfeature-provider-node --save
+npm install vwo-openfeature-provider-node @openfeature/server-sdk wingify-fme-node-sdk --save
 
 # via yarn
-
-yarn add vwo-openfeature-provider-node
+yarn add vwo-openfeature-provider-node @openfeature/server-sdk wingify-fme-node-sdk
 ```
+
+## Import
+
+You can import the provider in two ways:
+
+```javascript
+// 1. CommonJS
+const { WingifyProvider } = require('vwo-openfeature-provider-node');
+
+// 2. ESM / TypeScript
+import { WingifyProvider, type WingifyClient } from 'vwo-openfeature-provider-node';
+```
+
+VWOProvider is still exported as a compatibility alias of WingifyProvider.
 
 ## Usage
 
 ```javascript
-const OpenFeature = require('@openfeature/server-sdk').OpenFeature;
-const VWOProvider = require('vwo-openfeature-provider-node').VWOProvider;
-const vwo = require('vwo-fme-node-sdk');
+import { OpenFeature } from '@openfeature/server-sdk';
+import { init } from 'wingify-fme-node-sdk';
+import { WingifyProvider } from 'vwo-openfeature-provider-node';
 
 async function start() {
-  const vwoClient = await vwo.init({
-    sdkKey: '',
-    accountId: ''
+  const wingifyClient = await init({
+    sdkKey: '<enter-sdk-key-here>',
+    accountId: '<account-id>',
   });
-  const context = {
-    user: {
-      id: 'unique-user-id',
-    },
-  };
 
-  const provider = new VWOProvider(vwoClient);
-  OpenFeature.setProvider(provider);
+  const provider = new WingifyProvider(wingifyClient);
+  await OpenFeature.setProviderAndWait(provider);
 
-  const newClient = OpenFeature.getClient();
-  newClient.setContext(context);
+  // User id is required. Without it, getFlag is skipped and you get defaults.
+  await OpenFeature.setContext({
+    targetingKey: 'unique-user-id',
+  });
 
+  const client = OpenFeature.getClient();
+
+  // Feature on/off (do not set `key`)
+  console.log('BOOLEAN', await client.getBooleanValue('unique-feature-key', false));
+
+  // Named variables — pass `key` as the Wingify variable API name on the evaluation context
   console.log(
-    'BOOLEAN',
-    await newClient.getBooleanValue(
-      'unique-feature-key',
-      false,
-      Object.assign({}, context, { key: 'boolean_variable' }),
-    ),
-  ); //pass 'key' if you want to fetch value of a specific variable. Otherwise it will return feature on/off
+    'BOOLEAN VARIABLE',
+    await client.getBooleanValue('unique-feature-key', false, { key: 'boolean_variable' }),
+  );
+
   console.log(
     'STRING',
-    await newClient.getStringValue('unique-feature-key', '', Object.assign({}, context, { key: 'string-variable' })),
-  ); //will return undefined without key
+    await client.getStringValue('unique-feature-key', '', { key: 'string-variable' }),
+  );
+
   console.log(
     'NUMERIC',
-    await newClient.getNumberValue('unique-feature-key', 10, Object.assign({}, context, { key: 'number-variable' })),
-  ); //will return undefined without key
+    await client.getNumberValue('unique-feature-key', 10, { key: 'number-variable' }),
+  );
+
   console.log(
     'FLOAT',
-    await newClient.getNumberValue('unique-feature-key', 10.0, Object.assign({}, context, { key: 'float-variable' })),
-  ); //will return undefined without key
+    await client.getNumberValue('unique-feature-key', 10.0, { key: 'float-variable' }),
+  );
+
   console.log(
     'JSON',
-    await newClient.getObjectValue('unique-feature-key', {}, Object.assign({}, context, { key: 'json-variable' })),
-  ); //pass 'key' if you want to fetch value of a specific variable of type JSON. Otherwise it will return all the variables.
+    await client.getObjectValue('unique-feature-key', {}, { key: 'json-variable' }),
+  );
+
+  // All variables on the feature (no `key`)
+  console.log('ALL VARIABLES', await client.getObjectValue('unique-feature-key', []));
+
+  // Track an event (create this event first in Wingify Data Platform → Events)
+  // OpenFeature: track(name, context?, trackingEventDetails?) — properties are the 3rd arg
+  client.track('event-name', {}, { value: 1, currency: 'USD' });
 }
 
 start();
 ```
 
+## Important points
+
+- Call setProviderAndWait before you read flags.
+- On the server, flag reads are async — always await them.
+- User id is required. Set targetingKey, or id, or user.id. Without a user id, the provider skips getFlag and returns your defaults.
+- Boolean without key → feature on/off.
+- Boolean with key → that boolean variable (not on/off). If the variable is missing, you get the default.
+- String / number need a context key (variable API name). Without it you get the default.
+- Object with key → one JSON variable. Object without key → all variables on the feature.
+- OpenFeature has no setAttribute. Put user attributes in context (customVariables / customAttributes).
+- Unlike the browser provider, this Node provider does not keep a second flag cache. Each read calls Wingify getFlag with the current context (the FME SDK already holds settings in memory).
+
+## What is key?
+
+key is the Wingify variable API name. It tells the provider which variable to read from the feature.
+
+- It is not a custom variable for rules.
+- It is not sent to Wingify as customVariables.
+- Use it only when you want a specific variable value.
+
+```javascript
+// on/off — no key
+await client.getBooleanValue('unique-feature-key', false);
+
+// string variable — key = variable API name from Wingify
+await client.getStringValue('unique-feature-key', '', {
+  key: 'string-variable',
+});
+```
+
+## User id (required)
+
+Give at least one of these. Priority if more than one is set: targetingKey → id → user.id.
+
+```javascript
+{ targetingKey: 'unique-user-id' } // OpenFeature standard (preferred)
+{ id: 'unique-user-id' }           // Wingify SDK style
+{ user: { id: 'unique-user-id' } } // nested style
+```
+
+## Per-request / multi-user servers
+
+On Node you can pass context on each evaluation (useful when many users hit the same process):
+
+```javascript
+const client = OpenFeature.getClient();
+
+await client.getBooleanValue('unique-feature-key', false, {
+  targetingKey: 'user-a',
+});
+
+await client.getBooleanValue('unique-feature-key', false, {
+  targetingKey: 'user-b',
+  plan: 'gold',
+});
+```
+
+## setContext shape
+
+Pass a context object to OpenFeature.setContext(...) and/or as the evaluation-context argument on each flag read.
+
+```typescript
+{
+  // User id — give at least one (required for flag reads / track)
+  targetingKey?: string;     // preferred
+  id?: string;               // alternate
+  user?: { id?: string };    // alternate
+
+  // Variable API name (optional). Only picks which variable to read; not a custom variable.
+  key?: string;
+
+  // Custom variables / attributes → merged into Wingify customVariables
+  customVariables?: Record<string, string | number | boolean>;
+  customAttributes?: Record<string, string | number | boolean>; // also merged
+
+  // Any other leftover fields (for example plan, country) are also merged into customVariables
+
+  // Optional known Wingify fields (copied as-is)
+  userAgent?: string;
+  ipAddress?: string;
+  sessionId?: string | number;
+  // ...plus other SDK context fields when needed
+}
+```
+
+Examples:
+
+```javascript
+// Minimum
+await OpenFeature.setContext({ targetingKey: 'unique-user-id' });
+
+// Same user id via user.id
+await OpenFeature.setContext({ user: { id: 'unique-user-id' } });
+
+// User + custom variables / attributes
+await OpenFeature.setContext({
+  targetingKey: 'unique-user-id',
+  customVariables: { plan: 'gold' },
+  customAttributes: { country: 'IN' },
+});
+
+// Read a specific variable on one call
+await client.getStringValue('unique-feature-key', '', {
+  targetingKey: 'unique-user-id',
+  key: 'string-variable',
+});
+```
+
+What Wingify receives for the attributes example:
+
+```javascript
+{
+  id: 'unique-user-id',
+  customVariables: { plan: 'gold', country: 'IN' },
+}
+```
+
+## Tracking events
+
+client.track(...) sends a custom event to Wingify (trackEvent).
+
+- Create the event (and its properties) first in Wingify Data Platform → Events.
+- Set user context with setContext before track (or pass a context with a user id). User id is required.
+- Signature: track(eventName, context?, trackingEventDetails?). Event properties are the 3rd argument.
+- OpenFeature’s Client.track returns void. Tracking still runs; there is no return payload from OpenFeature.
+
+```javascript
+await OpenFeature.setContext({
+  targetingKey: 'unique-user-id',
+});
+
+const client = OpenFeature.getClient();
+// 2nd arg = evaluation context (often {}); 3rd arg = event properties
+client.track('purchase', {}, {
+  cartValue: 49.99,
+  currency: 'USD',
+});
+```
+
+| OpenFeature          | Wingify           |
+| -------------------- | ----------------- |
+| 1st arg (purchase)   | event name        |
+| 2nd arg + setContext | user context (id) |
+| 3rd arg object       | event properties  |
+
+Event name and property keys must match the event in the Wingify dashboard.
+
 ## API Details
 
-<Table align={["left","left","left","left"]}>
-  <thead>
-    <tr>
-      <th>
-        API
-      </th>
-
-      <th>
-        Arguments
-      </th>
-
-      <th>
-        Argument Description
-      </th>
-
-      <th>
-        API Description
-      </th>
-    </tr>
-  </thead>
-
-  <tbody>
-    <tr>
-      <td>
-        `new VWOProvider(vwoClient)`
-      </td>
-
-      <td>
-        `vwoClient` (VWO SDK instance)
-      </td>
-
-      <td>
-        **vwoClient**: The initialized VWO SDK client instance.
-      </td>
-
-      <td>
-        Creates a new instance of `VWOProvider`, which integrates VWO with OpenFeature.
-      </td>
-    </tr>
-
-    <tr>
-      <td>
-        `OpenFeature.setProvider(provider)`
-      </td>
-
-      <td>
-        `provider` (Instance of `VWOProvider`)
-      </td>
-
-      <td>
-        **provider**: The VWO provider instance that will handle feature flag evaluations.
-      </td>
-
-      <td>
-        Sets the provider for OpenFeature, enabling it to evaluate feature flags using VWO.
-      </td>
-    </tr>
-
-    <tr>
-      <td>
-        `client.setContext(context)`
-      </td>
-
-      <td>
-        `context: object`
-      </td>
-
-      <td>
-        **context**: Contains user details (e.g., `{ user: { id: 'unique-user-id' } }`).
-      </td>
-
-      <td>
-        Sets the evaluation context for feature flag evaluations, helping with user-based targeting.
-      </td>
-    </tr>
-
-    <tr>
-      <td>
-        `client.getBooleanValue`
-      </td>
-
-      <td>
-        ```
-        featureKey: string,
-        defaultValue: boolean, context: object
-        ```
-      </td>
-
-      <td>
-        **featureKey**: The unique key representing the feature flag.<br /><br />**defaultValue**: The fallback boolean value if the flag evaluation fails.<br />
-        **context**: The evaluation context containing user details and an optional `key` to fetch a specific variable.
-      </td>
-
-      <td>
-        Fetches the boolean value of a feature flag. If `key` is present in `context`, it retrieves a specific variable; otherwise, it returns whether the feature is enabled.
-      </td>
-    </tr>
-
-    <tr>
-      <td>
-        `client.getStringValue`
-      </td>
-
-      <td>
-        `featureKey: string, defaultValue: string, context: object`
-      </td>
-
-      <td>
-        **featureKey**: The unique key representing the feature flag.<br /><br />**defaultValue**: The fallback string value if the flag evaluation fails.<br />
-        **context**: The evaluation context with user details and optional `key` to fetch a specific variable.
-      </td>
-
-      <td>
-        Fetches the string value of a feature flag. Requires `key` in `context` to return a specific variable's value; otherwise, returns `undefined`.
-      </td>
-    </tr>
-
-    <tr>
-      <td>
-        `client.getNumberValue`
-      </td>
-
-      <td>
-        `featureKey: string, defaultValue: number, context: object`
-      </td>
-
-      <td>
-        **featureKey**: The unique key representing the feature flag.<br /><br />**defaultValue**: The fallback numeric value if the flag evaluation fails.<br />
-        **context**: The evaluation context with user details and optional `key` to fetch a specific variable.
-      </td>
-
-      <td>
-        Fetches the numeric value of a feature flag. Requires `key` in `context` to return a specific variable's value; otherwise, returns `undefined`.
-      </td>
-    </tr>
-
-    <tr>
-      <td>
-        `client.getObjectValue`
-      </td>
-
-      <td>
-        `featureKey: string, defaultValue: object, context: object`
-      </td>
-
-      <td>
-        **featureKey**: The unique key representing the feature flag.<br /><br />**defaultValue**: The fallback JSON object if the flag evaluation fails.<br />
-        **context**: The evaluation context with user details and optional `key` to fetch a specific variable.
-      </td>
-
-      <td>
-        Fetches the JSON object value of a feature flag. If `key` is provided in `context`, it retrieves a specific variable value; otherwise, it returns all JSON variables.
-      </td>
-    </tr>
-  </tbody>
-</Table>
+| API                                                        | Arguments                                                            | What it does                                                              |
+| ---------------------------------------------------------- | -------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| new WingifyProvider(wingifyClient)                         | Wingify client from init(). Must expose getFlag.                     | Creates the provider. Throws if the client is invalid.                    |
+| OpenFeature.setProviderAndWait(provider)                   | Your WingifyProvider                                                 | Sets the provider and waits until it is ready.                            |
+| OpenFeature.setContext(context)                            | User id + optional customVariables / customAttributes / variable key | Sets default context for later reads and track.                           |
+| OpenFeature.getClient()                                    | —                                                                    | Returns the client to read flags and track events.                        |
+| client.getBooleanValue(featureKey, defaultValue, context?) | feature key, default, optional context                               | On/off if no key. With key, returns that boolean variable.                |
+| client.getStringValue(featureKey, defaultValue, context?)  | feature key, default, optional context                               | Returns a string variable. Needs key.                                     |
+| client.getNumberValue(featureKey, defaultValue, context?)  | feature key, default, optional context                               | Returns a number variable (integer / double / float / number). Needs key. |
+| client.getObjectValue(featureKey, defaultValue, context?)  | feature key, default, optional context                               | One JSON variable with key, or all variables without key.                 |
+| client.track(eventName, context?, trackingEventDetails?)   | event name, optional context, optional event properties (3rd arg)    | Sends the event to Wingify. Returns void. Skips if no user id.            |
+| provider.getClient()                                       | —                                                                    | Returns the underlying Wingify client.                                    |
