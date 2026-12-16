@@ -16,21 +16,12 @@ An OpenFeature Provider is a pluggable integration layer that connects the OpenF
 
 The Wingify OpenFeature Provider for Python bridges your Python server application to [VWO Feature Management and Experimentation (FME)](https://vwo.com/) through the OpenFeature SDK.
 
-### GitHub Repo
-
-[vwo-openfeature-provider-python](https://github.com/wingify/vwo-openfeature-provider-python)
-
-### Published on PyPI
-
-[vwo-openfeature-provider-python](https://pypi.org/project/vwo-openfeature-provider-python/)
-
-### OpenFeature Ecosystem
-
-[OpenFeature](https://openfeature.dev/)
-
-### OpenFeature Docs
-
-[OpenFeature specification & SDK docs](https://openfeature.dev/docs)
+| Resource              | Link                                                                                          |
+| --------------------- | --------------------------------------------------------------------------------------------- |
+| GitHub Repo           | [vwo-openfeature-provider-python](https://github.com/wingify/vwo-openfeature-provider-python) |
+| Published on PyPI     | [vwo-openfeature-provider-python](https://pypi.org/project/vwo-openfeature-provider-python/)  |
+| OpenFeature Ecosystem | [OpenFeature](https://openfeature.dev/)                                                       |
+| OpenFeature Docs      | [OpenFeature specification & SDK docs](https://openfeature.dev/docs)                          |
 
 <Callout icon="🚧" theme="warn">
   ### Note
@@ -88,22 +79,22 @@ from openfeature import api
 from openfeature.evaluation_context import EvaluationContext
 from wingify import init
 from wingify_provider import WingifyProvider
-
+ 
 options = {
     "sdk_key": "32-alpha-numeric-sdk-key",  # SDK key from the VWO dashboard
     "account_id": "123456",                  # VWO account ID
 }
-
+ 
 wingify_client = init(options)
 api.set_provider(WingifyProvider(wingify_client))
-
+ 
 client = api.get_client()
-
+ 
 ctx = EvaluationContext(
     targeting_key="user_id",
     attributes={"key": "string_variable"},
 )
-
+ 
 def start():
     print("BOOL", client.get_boolean_value("unique_feature_key", False, ctx))
     print(
@@ -143,11 +134,11 @@ def start():
             ),
         ),
     )
-
+ 
     # Full resolution details (reason, error, flag_metadata)
     details = client.get_string_details("unique_feature_key", "", ctx)
     print("REASON", details.reason, "METADATA", details.flag_metadata)
-
+ 
 start()
 ```
 
@@ -159,7 +150,7 @@ Existing integrations may still use:
 from vwo import init
 from vwo_provider import VWOProvider
 from openfeature import api
-
+ 
 vwo_client = init({"sdk_key": "...", "account_id": "..."})
 api.set_provider(VWOProvider(vwo_client))
 ```
@@ -199,7 +190,7 @@ Register the provider, then use the OpenFeature client track API. The provider f
 
 ```python
 from openfeature.track import TrackingEventDetails
-
+ 
 client.track(
     "purchase",
     EvaluationContext(targeting_key="user-1", attributes={"plan": "gold"}),
