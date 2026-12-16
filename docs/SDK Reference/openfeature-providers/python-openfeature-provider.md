@@ -230,4 +230,4 @@ get\*Value methods return the default on error; get\*Details expose the full Fla
 
 ## License
 
-Apache License 2.0 — Copyright © 2024 Wingify Software Pvt. Ltd.
+Apache License 2.0 — Copyright © 2024-2026 Wingify Software Pvt. Ltd.
