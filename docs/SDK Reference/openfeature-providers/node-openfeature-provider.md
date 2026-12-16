@@ -285,3 +285,7 @@ Event name and property keys must match the event in the Wingify dashboard.
 | client.getObjectValue(featureKey, defaultValue, context?)  | feature key, default, optional context                               | One JSON variable with key, or all variables without key.                 |
 | client.track(eventName, context?, trackingEventDetails?)   | event name, optional context, optional event properties (3rd arg)    | Sends the event to Wingify. Returns void. Skips if no user id.            |
 | provider.getClient()                                       | —                                                                    | Returns the underlying Wingify client.                                    |
+
+## License
+
+Copyright 2024–2026 Wingify Software Pvt. Ltd. Licensed under the [Apache License, Version 2.0](https://www.apache.org/licenses/LICENSE-2.0).
