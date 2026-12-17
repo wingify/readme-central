@@ -15,7 +15,7 @@ You write OpenFeature code once. Wingify does the flag work behind the scenes.<b
 
 <Cards columns="4">
   <Card title="GitHub Repo" icon="fa-code-commit">
-    Check <a href="https://github.com/wingify/wingify-openfeature-provider-js" target="_blank">this</a> out
+    Check <a href="https://github.com/wingify/wingify-openfeature-provider-javascript" target="_blank">this</a> out
   </Card>
 
   <Card title="Published on NPM" icon="fa-download">
