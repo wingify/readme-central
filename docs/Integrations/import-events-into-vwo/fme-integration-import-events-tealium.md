@@ -198,8 +198,8 @@ Pass the identifier inside `customVariables` to evaluate the user.
 let context = {
     id: 'UserID', // Unique user identifier
     customVariables: {
-        // "PayPal" must match the key defined in VWO Pre-segmentation
-        "PayPal": "650412318e2-46d5-cfb07a69958"
+        // "PayPal" must match the key defined in Wingify Pre-segmentation
+        "PayPal": "650412318e2-cfb07a69958"
     }
 };
 const featureFlag = vwoClient.getFlag('featureKey', context);
