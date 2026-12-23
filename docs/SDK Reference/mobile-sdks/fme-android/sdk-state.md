@@ -138,4 +138,4 @@ A listener that throws is logged and ignored. Init still completes.
 | VWO.getState(accountId, sdkKey) | SDKState                 | Current state for that account. Works before a client exists, including while init is in flight.              |
 | vwoClient.getState()            | SDKState                 | Current state for the account this client was created for.                                                    |
 
-See Initialization.
+[See Initialization.](https://developers.wingify.com/v2/docs/fme-android-initialization)
