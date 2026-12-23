@@ -23,41 +23,41 @@ OpenFeature is an open standard that provides a unified, vendor-agnostic API for
 Click on the cards below to view the OpenFeature provider documentation for your chosen programming language.
 
 <Cards columns="4">
-  <Card href="https://developers.vwo.com/v2/docs/dotnet-openfeature-provider">
+  <Card href="https://developers.vwo.com/v3/docs/dotnet-openfeature-provider">
     <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/dot-net/dot-net-original.svg" width="24" alt=".NET logo" /> .NET
   </Card>
 
-  <Card href="https://developers.vwo.com/v2/docs/java-openfeature-provider">
+  <Card href="https://developers.vwo.com/v3/docs/java-openfeature-provider">
     <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/java/java-original.svg" width="24" alt="Java logo" /> Java
   </Card>
 
-  <Card href="https://developers.vwo.com/v2/docs/node-openfeature-provider">
+  <Card href="https://developers.vwo.com/v3/docs/node-openfeature-provider">
     <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/nodejs/nodejs-original.svg" width="24" alt="Node.js logo" /> Node.js
   </Card>
 
-  <Card href="https://developers.vwo.com/v2/docs/php-openfeature-provider">
+  <Card href="https://developers.vwo.com/v3/docs/php-openfeature-provider">
     <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/php/php-original.svg" width="24" alt="PHP logo" /> PHP
   </Card>
 
-  <Card href="https://developers.vwo.com/v2/docs/python-openfeature-provider">
+  <Card href="https://developers.vwo.com/v3/docs/python-openfeature-provider">
     <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg" width="24" alt="Python logo" /> Python
   </Card>
 
-  <Card href="https://developers.vwo.com/v2/docs/go-openfeature-provider">
+  <Card href="https://developers.vwo.com/v3/docs/go-openfeature-provider">
     <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/go/go-original.svg" width="24" alt="Go logo" /> Go
   </Card>
 </Cards>
 
 <Cards columns="4">
-  <Card href="https://developers.vwo.com/v2/docs/javascript-openfeature-provider">
+  <Card href="https://developers.vwo.com/v3/docs/javascript-openfeature-provider">
     <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/javascript/javascript-original.svg" width="24" alt="JS logo" />  JS
   </Card>
 
-  <Card href="https://developers.vwo.com/v2/docs/android-openfeature-provider">
+  <Card href="https://developers.vwo.com/v3/docs/android-openfeature-provider">
     <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/android/android-original.svg" width="24" alt="Android logo" />  Android
   </Card>
 
-  <Card href="https://developers.vwo.com/v2/docs/ios-openfeature-provider">
+  <Card href="https://developers.vwo.com/v3/docs/ios-openfeature-provider">
     <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/swift/swift-original.svg" width="24" alt="iOS logo" /> iOS
   </Card>
 </Cards>
