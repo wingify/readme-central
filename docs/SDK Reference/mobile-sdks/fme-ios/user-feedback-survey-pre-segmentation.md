@@ -21,6 +21,8 @@ The Wingify FM iOS SDK can apply User Feedback Survey audience rules during on-d
 ## Enable User Feedback Survey pre-segmentation in FM
 
 1. In the dashboard, open the rule’s targeting and add a User Feedback Survey condition.
+
+
 2. Pick the survey, the question (if the event is question-scoped), and the event shown in the UI.
 3. If the event includes a response (for example Answered / submitted), choose the answer to match, or choose any answer.
 
