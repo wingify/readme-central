@@ -54,11 +54,11 @@ Click on the cards below to view the OpenFeature provider documentation for your
   </Card>
 
   <Card>
-    <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/android/android-original.svg" width="24" alt="JS logo" />
+    <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/android/android-original.svg" width="24" alt="Android logo" />
   </Card>
 
   <Card>
-    <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/swift/swift-original.svg" width="24" alt="JS logo" />
+    <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/swift/swift-original.svg" width="24" alt="iOS logo" />
   </Card>
 </Cards>
 
