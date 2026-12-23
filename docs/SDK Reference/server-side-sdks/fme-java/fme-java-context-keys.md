@@ -7,14 +7,14 @@ metadata:
 ---
 Target Feature Management rules based on account custom attributes, and use the same values as report filters.
 
-The VWO FM Java SDK can apply custom attribute audience rules during pre-segmentation on `getFlag()`. Configure those rules in the VWO application. Pass the matching keys on the user context as `customAttributes`. You do not add a separate targeting call in application code.
+The Wingify FM Java SDK can apply custom attribute audience rules during pre-segmentation on `getFlag()`. Configure those rules in the Wingify application. Pass the matching keys on the user context as `customAttributes`. You do not add a separate targeting call in application code.
 
 In the dashboard, these keys are created as custom attributes. Custom attributes are passed on the user context. FM evaluates them during flag evaluation, and sends the values with the report impression so they can be used as report filters.
 
 ## Requirements
 
-- Create each custom attribute in the VWO application before using it in targeting
-- Same key name in `VWOContext` `customAttributes` as the custom attribute in the VWO application
+- Create each custom attribute in the Wingify application before using it in targeting
+- Same key name in `VWOContext` `customAttributes` as the custom attribute in the Wingify application
 - FM initialized
 - Pass `customAttributes` on the same user context used for `getFlag()`
 
@@ -29,7 +29,7 @@ In the dashboard, these keys are created as custom attributes. Custom attributes
 
 ### Passing context keys
 
-Pass the keys when you create the user context. The key names must match the custom attributes in the VWO application.
+Pass the keys when you create the user context. The key names must match the custom attributes in the Wingify application.
 
 ```java
 import com.vwo.models.user.VWOContext;
@@ -68,7 +68,7 @@ userContext.setCustomAttributes(customAttributes);
 
 ### Evaluating flags
 
-After the custom attributes are configured, evaluate flags with the same user context. Custom attribute audience rules from the VWO application are applied during this call. The SDK sends the custom attributes with the report impression.
+After the custom attributes are configured, evaluate flags with the same user context. Custom attribute audience rules from the Wingify application are applied during this call. The SDK sends the custom attributes with the report impression.
 
 ```java
 import com.vwo.models.user.GetFlag;
@@ -93,7 +93,7 @@ String variable = (String) flag.getVariable("variable_key", "default-value");
 
 The flag must already be defined in the VWO application. Otherwise `isEnabled()` returns false. Call FM `trackEvent` only after `getFlag`.
 
-- Create each key in the VWO application first. The name you pass must match that key exactly.
+- Create each key in the Wingify application first. The name you pass must match that key exactly.
 - You can pass only the keys you have for that user. A missing key does not drop the others. A targeting rule that needs the missing key will not match that user.
 - Unlike `customVariables`, custom attributes are sent automatically for post-segmentation. You do not need `postSegmentationVariables` for these keys.
 - Custom attributes are sent on variation-shown events when the user qualifies or is forced to a variation. They are also sent on holdout events for both in holdout and not in holdout, and on Impact Analysis events for both Flag On and Flag Off.
