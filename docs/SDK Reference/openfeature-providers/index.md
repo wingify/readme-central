@@ -74,17 +74,17 @@ You can also explore our OpenFeature-compliant providers, officially listed in t
 
 ## Open-source Wingify OpenFeature Providers
 
-| Provider   | GitHub Link                                                                                                                              |
-| :--------- | :--------------------------------------------------------------------------------------------------------------------------------------- |
-| .NET       | [https://github.com/wingify/vwo-openfeature-provider-dotnet](https://github.com/wingify/vwo-openfeature-provider-dotnet)                 |
-| Java       | [https://github.com/wingify/vwo-openfeature-provider-java](https://github.com/wingify/vwo-openfeature-provider-java)                     |
-| Node       | [https://github.com/wingify/vwo-openfeature-provider-node](https://github.com/wingify/vwo-openfeature-provider-node)                     |
-| PHP        | [https://github.com/wingify/vwo-openfeature-provider-php](https://github.com/wingify/vwo-openfeature-provider-php)                       |
-| Python     | [https://github.com/wingify/vwo-openfeature-provider-python](https://github.com/wingify/vwo-openfeature-provider-python)                 |
-| Go         | [https://github.com/wingify/vwo-openfeature-provider-go](https://github.com/wingify/vwo-openfeature-provider-go)                         |
-| JavaScript | [https://github.com/wingify/wingify-openfeature-provider-javascript](https://github.com/wingify/wingify-openfeature-provider-javascript) |
-| Android    | [https://github.com/wingify/wingify-openfeature-provider-android](https://github.com/wingify/wingify-openfeature-provider-android)       |
-| iOS        | [https://github.com/wingify/wingify-openfeature-provider-ios](https://github.com/wingify/wingify-openfeature-provider-ios)               |
+| Provider   | GitHub Link                                                                                                                                                                    |
+| :--------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| .NET       | <Anchor target="_blank" href="https://github.com/wingify/vwo-openfeature-provider-dotnet">https\://github.com/wingify/vwo-openfeature-provider-dotnet</Anchor>                 |
+| Java       | <Anchor target="_blank" href="https://github.com/wingify/vwo-openfeature-provider-java">https\://github.com/wingify/vwo-openfeature-provider-java</Anchor>                     |
+| Node       | <Anchor target="_blank" href="https://github.com/wingify/vwo-openfeature-provider-node">https\://github.com/wingify/vwo-openfeature-provider-node</Anchor>                     |
+| PHP        | <Anchor target="_blank" href="https://github.com/wingify/vwo-openfeature-provider-php">https\://github.com/wingify/vwo-openfeature-provider-php</Anchor>                       |
+| Python     | <Anchor target="_blank" href="https://github.com/wingify/vwo-openfeature-provider-python">https\://github.com/wingify/vwo-openfeature-provider-python</Anchor>                 |
+| Go         | <Anchor target="_blank" href="https://github.com/wingify/vwo-openfeature-provider-go">https\://github.com/wingify/vwo-openfeature-provider-go</Anchor>                         |
+| JavaScript | <Anchor target="_blank" href="https://github.com/wingify/wingify-openfeature-provider-javascript">https\://github.com/wingify/wingify-openfeature-provider-javascript</Anchor> |
+| Android    | <Anchor target="_blank" href="https://github.com/wingify/wingify-openfeature-provider-android">https\://github.com/wingify/wingify-openfeature-provider-android</Anchor>       |
+| iOS        | <Anchor target="_blank" href="https://github.com/wingify/wingify-openfeature-provider-ios">https\://github.com/wingify/wingify-openfeature-provider-ios</Anchor>               |
 
 <br />
 
