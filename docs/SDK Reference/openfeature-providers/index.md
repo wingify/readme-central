@@ -49,15 +49,15 @@ Click on the cards below to view the OpenFeature provider documentation for your
 </Cards>
 
 <Cards columns="4">
-  <Card href="https://developers.vwo.com/v2/docs/go-openfeature-provider">
+  <Card href="https://developers.vwo.com/v2/docs/javascript-openfeature-provider">
     <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/javascript/javascript-original.svg" width="24" alt="JS logo" />  JS
   </Card>
 
-  <Card>
+  <Card href="https://developers.vwo.com/v2/docs/android-openfeature-provider">
     <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/android/android-original.svg" width="24" alt="Android logo" />  Android
   </Card>
 
-  <Card>
+  <Card href="https://developers.vwo.com/v2/docs/ios-openfeature-provider">
     <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/swift/swift-original.svg" width="24" alt="iOS logo" /> iOS
   </Card>
 </Cards>
