@@ -4,6 +4,6 @@
 - php-openfeature-provider
 - python-openfeature-provider
 - go-openfeature-provider
-- javascript-provider
+- javascript-openfeature-provider
 - android-openfeature-provider
 - ios-openfeature-provider
