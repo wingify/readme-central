@@ -148,6 +148,8 @@ metadata:
 
 ## **Step 8: SDK Setup (Node.js Example)**
 
+<br />
+
 #### **8.1 Install and Initialize the Wingify SDK**
 
 Install the official Wingify FE Node SDK:
