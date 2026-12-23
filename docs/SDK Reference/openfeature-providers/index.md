@@ -58,7 +58,7 @@ Click on the cards below to view the OpenFeature provider documentation for your
   </Card>
 
   <Card>
-    <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/ios/ios-original.svg" width="24" alt="JS logo" />
+    <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/swift/swift-original.svg" width="24" alt="JS logo" />
   </Card>
 </Cards>
 
