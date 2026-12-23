@@ -162,7 +162,7 @@ npm install vwo-fme-node-sdk
 
 The Gateway Service is required for real-time flag evaluation against synced segments.
 
-**Reference:** Wingify Gateway Service Doc
+**Reference:** [Wingify Gateway Service Doc](https://developers.wingify.com/v2/docs/gateway-service)
 
 #### **8.3 Initialize the SDK with Gateway Service**
 
