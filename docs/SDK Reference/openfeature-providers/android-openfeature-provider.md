@@ -477,6 +477,6 @@ The FM SDK code is available in various languages on GitHub. All the SDKs publis
 
 ### Source Code
 
-| Language | Repository                                                                                                                       |
-| -------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| Android  | [https://github.com/wingify/wingify-fme-android-openfeature-sdk](https://github.com/wingify/wingify-fme-android-openfeature-sdk) |
+| Language | Repository                                                                                                                         |
+| -------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Android  | [https://github.com/wingify/wingify-openfeature-provider-android](https://github.com/wingify/wingify-openfeature-provider-android) |
